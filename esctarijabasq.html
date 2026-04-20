@@ -1,0 +1,267 @@
+import { useState } from "react"; 
+import { motion } from "framer-motion"; 
+import { Card, CardContent } from "@/components/ui/card"; 
+import { Button } from "@/components/ui/button"; 
+import { Camera, Video, Phone, UserPlus, Trophy, Calendar } from "lucide-react";
+
+export default function EscuelaTarijaBasquetbol() {
+const [menu, setMenu] = useState("inicio");
+
+const Section = ({ id, children }) => ( 
+<div className={menu === id ? "block" : "hidden"}>{children}</div> 
+);
+
+return (
+<div className="min-h-screen bg-gradient-to-b from-black via-zinc-900 to-black text-white">
+
+{/* HEADER */}
+  <header className="text-center py-10 flex flex-col items-center gap-4">
+    <motion.img
+      initial={{ scale: 0.8, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.8 }}
+      src="/logo.png"
+      alt="Logo Escuela Tarija Basquetbol"
+      className="w-40 md:w-56 drop-shadow-2xl"
+    />
+
+    <h1 className="text-4xl md:text-5xl font-bold text-orange-500">
+      ESCUELA TARIJA BASQUETBOL
+    </h1>
+
+    <p className="text-gray-300 max-w-xl">
+      Formando talento, disciplina y pasión por el baloncesto en Tarija.
+    </p>
+  </header>
+
+
+  {/* MENU */}
+  <nav className="flex flex-wrap justify-center gap-3 mb-12">
+    <Button onClick={() => setMenu("inicio")}>Inicio</Button>
+    <Button onClick={() => setMenu("historia")}>Historia</Button>
+    <Button onClick={() => setMenu("galeria")}>Galería</Button>
+    <Button onClick={() => setMenu("videos")}>Videos</Button>
+    <Button onClick={() => setMenu("entrenamientos")}>Entrenamientos</Button>
+    <Button onClick={() => setMenu("registro")}>Inscripciones</Button>
+    <Button onClick={() => setMenu("contacto")}>Contacto</Button>
+  </nav>
+
+
+  {/* INICIO */}
+  <Section id="inicio">
+    <div className="grid md:grid-cols-2 gap-8 px-6 max-w-6xl mx-auto">
+
+      <Card className="bg-zinc-900 rounded-2xl shadow-xl">
+        <CardContent className="p-6">
+          <h2 className="text-2xl text-orange-400 font-semibold mb-4">
+            Bienvenidos
+          </h2>
+
+          <p className="text-gray-300 leading-relaxed">
+            La Escuela Tarija Basquetbol es un espacio dedicado al
+            desarrollo deportivo de niños y jóvenes. Nuestro objetivo es
+            formar jugadores con fundamentos técnicos, inteligencia
+            táctica y valores como disciplina, respeto y trabajo en
+            equipo.
+          </p>
+
+          <div className="mt-6 flex gap-3">
+            <Button className="bg-orange-500">Unirse al Club</Button>
+            <Button variant="outline">Ver Galería</Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      <img
+        src="/portada.jpg"
+        className="rounded-2xl shadow-2xl object-cover"
+        alt="Entrenamiento basquet"
+      />
+    </div>
+  </Section>
+
+
+  {/* HISTORIA */}
+  <Section id="historia">
+    <div className="max-w-5xl mx-auto px-6">
+      <Card className="bg-zinc-900 rounded-2xl shadow-xl">
+        <CardContent className="p-8">
+          <h2 className="text-3xl text-orange-400 font-semibold mb-4">
+            Historia del Club
+          </h2>
+
+          <p className="text-gray-300 leading-relaxed">
+            La Escuela Tarija Basquetbol nace con el propósito de impulsar
+            el baloncesto formativo en la ciudad de Tarija. A través de
+            programas de entrenamiento técnico, táctico y físico buscamos
+            desarrollar jóvenes atletas comprometidos con el deporte y
+            los valores del trabajo en equipo.
+          </p>
+
+          <p className="text-gray-300 mt-4">
+            Participamos en torneos locales y eventos deportivos con el
+            objetivo de fortalecer el crecimiento competitivo de nuestros
+            jugadores.
+          </p>
+        </CardContent>
+      </Card>
+    </div>
+  </Section>
+
+
+  {/* GALERIA */}
+  <Section id="galeria">
+    <div className="max-w-6xl mx-auto px-6">
+
+      <h2 className="text-3xl text-orange-400 mb-6 flex items-center gap-2">
+        <Camera /> Galería Fotográfica
+      </h2>
+
+      <div className="grid md:grid-cols-3 gap-4">
+        <img src="/foto1.jpg" className="rounded-2xl" />
+        <img src="/foto2.jpg" className="rounded-2xl" />
+        <img src="/foto3.jpg" className="rounded-2xl" />
+        <img src="/foto4.jpg" className="rounded-2xl" />
+        <img src="/foto5.jpg" className="rounded-2xl" />
+        <img src="/foto6.jpg" className="rounded-2xl" />
+      </div>
+    </div>
+  </Section>
+
+
+  {/* VIDEOS */}
+  <Section id="videos">
+    <div className="max-w-6xl mx-auto px-6">
+
+      <h2 className="text-3xl text-orange-400 mb-6 flex items-center gap-2">
+        <Video /> Videos
+      </h2>
+
+      <div className="grid md:grid-cols-2 gap-6">
+
+        <iframe
+          className="w-full aspect-video rounded-2xl"
+          src="https://www.youtube.com/embed/VIDEO_ID"
+          title="video"
+        />
+
+        <iframe
+          className="w-full aspect-video rounded-2xl"
+          src="https://www.youtube.com/embed/VIDEO_ID"
+          title="video2"
+        />
+
+      </div>
+    </div>
+  </Section>
+
+
+  {/* ENTRENAMIENTOS */}
+  <Section id="entrenamientos">
+    <div className="max-w-5xl mx-auto px-6">
+
+      <h2 className="text-3xl text-orange-400 mb-6 flex items-center gap-2">
+        <Calendar /> Horarios de Entrenamiento
+      </h2>
+
+      <div className="grid md:grid-cols-3 gap-4">
+
+        <Card className="bg-zinc-900">
+          <CardContent className="p-6">
+            <h3 className="text-xl font-semibold text-orange-400">Mini</h3>
+            <p className="text-gray-300">8 a 11 años</p>
+            <p className="text-gray-400">Lunes - Miércoles</p>
+            <p className="text-gray-400">17:00</p>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-zinc-900">
+          <CardContent className="p-6">
+            <h3 className="text-xl font-semibold text-orange-400">Juvenil</h3>
+            <p className="text-gray-300">12 a 15 años</p>
+            <p className="text-gray-400">Martes - Jueves</p>
+            <p className="text-gray-400">18:00</p>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-zinc-900">
+          <CardContent className="p-6">
+            <h3 className="text-xl font-semibold text-orange-400">Avanzado</h3>
+            <p className="text-gray-300">16 a 18 años</p>
+            <p className="text-gray-400">Viernes</p>
+            <p className="text-gray-400">19:00</p>
+          </CardContent>
+        </Card>
+
+      </div>
+    </div>
+  </Section>
+
+
+  {/* INSCRIPCION */}
+  <Section id="registro">
+    <div className="max-w-3xl mx-auto px-6">
+
+      <Card className="bg-zinc-900">
+        <CardContent className="p-8">
+
+          <h2 className="text-3xl text-orange-400 mb-6 flex items-center gap-2">
+            <UserPlus /> Inscripción
+          </h2>
+
+          <form className="grid gap-4">
+            <input className="p-3 rounded text-black" placeholder="Nombre completo" />
+            <input className="p-3 rounded text-black" placeholder="Edad" />
+            <input className="p-3 rounded text-black" placeholder="Teléfono" />
+            <input className="p-3 rounded text-black" placeholder="Padre o tutor" />
+
+            <Button className="bg-orange-500 text-white">
+              Enviar inscripción
+            </Button>
+          </form>
+
+        </CardContent>
+      </Card>
+
+    </div>
+  </Section>
+
+
+  {/* CONTACTO */}
+  <Section id="contacto">
+    <div className="max-w-4xl mx-auto px-6">
+
+      <Card className="bg-zinc-900">
+        <CardContent className="p-8">
+
+          <h2 className="text-3xl text-orange-400 mb-4 flex items-center gap-2">
+            <Phone /> Contacto
+          </h2>
+
+          <p className="text-gray-300">WhatsApp: +591 70000000</p>
+          <p className="text-gray-300">Email: escuelatarijabasquetbol@gmail.com</p>
+
+          <div className="flex gap-6 mt-6 text-lg">
+            <a href="#" className="text-blue-400">Facebook</a>
+            <a href="#" className="text-pink-400">Instagram</a>
+            <a href="#" className="text-red-400">TikTok</a>
+          </div>
+
+        </CardContent>
+      </Card>
+
+    </div>
+  </Section>
+
+
+  {/* FOOTER */}
+  <footer className="text-center text-gray-400 mt-16 pb-10">
+    <p>© 2026 Escuela Tarija Basquetbol</p>
+    <p className="text-sm text-gray-500 mt-1">
+      Formación deportiva • Disciplina • Trabajo en equipo
+    </p>
+  </footer>
+
+</div>
+
+); }
